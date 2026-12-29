@@ -1,0 +1,29 @@
+
+{
+  "nav": {
+    "about": "私たちについて",
+    "projects": "プロジェクト",
+    "contact": "お問い合わせ"
+  },
+  "hero": {
+    "subtitle": "技術で、新しい可能性を創造する。",
+    "description": "NOVEXIONは、ソフトウェアやゲームの開発を通じて、新しい体験と可能性を追求する開発ブランドです。",
+    "button": "プロジェクトを見る"
+  },
+  "about": {
+    "title": "NOVEXIONについて",
+    "description": "私たちは、アイデアを技術で形にし、新しい価値を生み出すことを目指しています。"
+  },
+  "projects": {
+    "title": "プロジェクト",
+    "aitag": "AI技術を活用した3D鬼ごっこゲーム。",
+    "shadow": "光と影をテーマにした潜入型ゲーム。"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "description": "NOVEXIONへのお問い合わせはこちらから。"
+  },
+  "footer": {
+    "description": "技術を通じて、新しい可能性を創造する。"
+  }
+}
