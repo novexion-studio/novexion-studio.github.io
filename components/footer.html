@@ -2,33 +2,35 @@
 <footer class="site-footer">
     <div class="footer-container">
 
-        <a href="/" class="footer-logo">
-            NOVEXION
-        </a>
+        <!-- NOVEXION Logo -->
+        <a href="/" class="footer-logo">NOVEXION</a>
 
+        <!-- Description -->
         <p class="footer-description"
            data-i18n="footer.description">
-            Creating new possibilities through technology.
+            技術を通じて、新しい可能性を創造する。
         </p>
 
+        <!-- Navigation -->
         <div class="footer-links">
-            <a href="/#about" data-i18n="nav.about">ABOUT</a>
-            <a href="/#projects" data-i18n="nav.projects">PROJECTS</a>
-            <a href="/#contact" data-i18n="nav.contact">CONTACT</a>
+            <a href="/#about" data-i18n="nav.about">
+                私たちについて
+            </a>
+
+            <a href="/#projects" data-i18n="nav.projects">
+                プロジェクト
+            </a>
+
+            <a href="/#contact" data-i18n="nav.contact">
+                お問い合わせ
+            </a>
         </div>
 
+        <!-- Copyright -->
         <p class="copyright">
-            &copy; <span id="copyright-year"></span> NOVEXION.
-            All Rights Reserved.
+            &copy; <span id="copyright-year"></span>
+            NOVEXION. All Rights Reserved.
         </p>
 
     </div>
 </footer>
-
-<script>
-    const yearElement = document.getElementById("copyright-year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-</script>
