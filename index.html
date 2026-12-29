@@ -1,1 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="NOVEXION - Independent Development Studio">
+  <title>NOVEXION | Independent Development Studio</title>
 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080d18;
+      color: #f2f5fa;
+      font-family: Arial, "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1d293b;
+      background: #080d18;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      font-size: 13px;
+      color: #aab7ca;
+    }
+
+    nav a:hover {
+      color: #48c9ff;
+    }
+
+    .hero {
+      min-height: 510px;
+      padding: 110px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 30%, #12365a 0%, transparent 45%),
+        linear-gradient(135deg, #0b1425, #080d18 70%);
+    }
+
+    .eyebrow {
+      color: #48c9ff;
+      font-size: 12px;
+      letter-spacing: 4px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.2;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: #aab7ca;
+      max-width: 520px;
+      font-size: 15px;
+    }
+
+    .accent {
+      color: #48c9ff;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 12px 27px;
+      border: 1px solid #48c9ff;
+      color: #48c9ff;
+      width: fit-content;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #48c9ff;
+      color: #080d18;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: #718198;
+      font-size: 13px;
+      margin-bottom: 35px;
+      letter-spacing: 2px;
+    }
+
+    .about-text {
+      max-width: 650px;
+      color: #aab7ca;
+    }
+
+    .projects {
+      background: #0c1321;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 27px;
+      border: 1px solid #26354a;
+      background: #101a2a;
+      transition: 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: #48c9ff;
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      color: #48c9ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .project-card h3 {
+      margin: 14px 0 8px;
+      font-size: 21px;
+    }
+
+    .project-card p {
+      color: #aab7ca;
+      font-size: 13px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 20px;
+      color: #48c9ff;
+      font-size: 11px;
+      border: 1px solid #24516b;
+      padding: 3px 10px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #aab7ca;
+    }
+
+    footer {
+      padding: 27px 8%;
+      border-top: 1px solid #1d293b;
+      text-align: center;
+      color: #718198;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0 5%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 440px;
+        padding: 80px 7%;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">NOVEXION</a>
+
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="hero">
+      <div class="eyebrow">INDEPENDENT DEVELOPMENT STUDIO</div>
+
+      <h1>
+        CREATE<br>
+        <span class="accent">BEYOND</span><br>
+        LIMITS.
+      </h1>
+
+      <p>
+        Building ideas into experiences.<br>
+        NOVEXION is an independent development
+        studio focused on creating games and technology.
+      </p>
+
+      <a href="#projects" class="button">EXPLORE PROJECTS →</a>
+    </div>
+
+    <section id="about">
+      <h2 class="section-title">ABOUT US</h2>
+      <div class="section-sub">WHO WE ARE</div>
+
+      <p class="about-text">
+        NOVEXION is an independent development studio
+        dedicated to exploring new ideas through
+        software and game development.<br><br>
+
+        We aim to create unique experiences by
+        combining creativity, technology and innovation.
+      </p>
+    </section>
+
+    <section class="projects" id="projects">
+      <h2 class="section-title">PROJECTS</h2>
+      <div class="section-sub">WHAT WE CREATE</div>
+
+      <div class="project-grid">
+
+        <a href="aitag/" class="project-card">
+          <div class="project-number">PROJECT 001</div>
+          <h3>AITAG</h3>
+          <p>
+            An AI-powered 3D tag game.
+            Challenge intelligent opponents
+            in an evolving game environment.
+          </p>
+          <span class="status">IN DEVELOPMENT</span>
+        </a>
+
+        <a href="shadow-light/" class="project-card">
+          <div class="project-number">PROJECT 002</div>
+          <h3>SHADOW & LIGHT</h3>
+          <p>
+            A stealth-based game focused on
+            strategy, observation and survival.
+          </p>
+          <span class="status">IN DEVELOPMENT</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">CONTACT</h2>
+      <div class="section-sub">GET IN TOUCH</div>
+      <p>For inquiries and other information.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 NOVEXION. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
