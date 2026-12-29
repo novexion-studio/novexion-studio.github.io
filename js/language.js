@@ -1,26 +1,20 @@
 
-/**
- * NOVEXION - Language Manager
- * Supports Japanese and English.
- */
-
 const LanguageManager = {
     currentLanguage: "ja",
     translations: {},
 
     async init() {
-        const savedLanguage = localStorage.getItem("novexion-language");
+        const saved = localStorage.getItem("novexion-language");
 
-        this.currentLanguage =
-            savedLanguage === "en" ? "en" : "ja";
+        this.currentLanguage = saved === "en" ? "en" : "ja";
 
         await this.loadTranslations();
-        this.updateButton();
         this.applyTranslations();
+        this.updateButton();
 
-        document.addEventListener("componentsLoaded", async () => {
-            await this.loadTranslations();
+        document.addEventListener("componentsLoaded", () => {
             this.applyTranslations();
+            this.updateButton();
         });
     },
 
@@ -31,13 +25,13 @@ const LanguageManager = {
             );
 
             if (!response.ok) {
-                throw new Error("Translation file could not be loaded.");
+                throw new Error(`HTTP ${response.status}`);
             }
 
             this.translations = await response.json();
 
         } catch (error) {
-            console.error("Language loading error:", error);
+            console.error("Translation loading error:", error);
         }
     },
 
@@ -50,8 +44,9 @@ const LanguageManager = {
 
     applyTranslations() {
         document.querySelectorAll("[data-i18n]").forEach(element => {
-            const key = element.dataset.i18n;
-            const translation = this.getTranslation(key);
+            const translation = this.getTranslation(
+                element.dataset.i18n
+            );
 
             if (translation !== undefined) {
                 element.textContent = translation;
@@ -71,8 +66,9 @@ const LanguageManager = {
         );
 
         await this.loadTranslations();
-        this.updateButton();
+
         this.applyTranslations();
+        this.updateButton();
     },
 
     updateButton() {
