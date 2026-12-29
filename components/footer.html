@@ -1,1 +1,34 @@
 
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <a href="/" class="footer-logo">
+            NOVEXION<span>.</span>
+        </a>
+
+        <p class="footer-description"
+           data-i18n="footer.description">
+            Creating new possibilities through technology.
+        </p>
+
+        <div class="footer-links">
+            <a href="/#about" data-i18n="nav.about">ABOUT</a>
+            <a href="/#projects" data-i18n="nav.projects">PROJECTS</a>
+            <a href="/#contact" data-i18n="nav.contact">CONTACT</a>
+        </div>
+
+        <p class="copyright">
+            &copy; <span id="copyright-year"></span> NOVEXION.
+            All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+    const yearElement = document.getElementById("copyright-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+</script>
