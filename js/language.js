@@ -1,92 +1,158 @@
 
+/**
+ * NOVEXION - Language Manager
+ * Version: 2.0
+ *
+ * Supports Japanese and English.
+ * Saves language preference in localStorage.
+ */
+
 const LanguageManager = {
+
     currentLanguage: "ja",
+
     translations: {},
 
     async init() {
-        const saved = localStorage.getItem("novexion-language");
 
-        this.currentLanguage = saved === "en" ? "en" : "ja";
+        const savedLanguage =
+            localStorage.getItem("novexion-language");
+
+        this.currentLanguage =
+            savedLanguage === "en" ? "en" : "ja";
 
         await this.loadTranslations();
+
         this.applyTranslations();
         this.updateButton();
 
-        document.addEventListener("componentsLoaded", () => {
-            this.applyTranslations();
-            this.updateButton();
-        });
+        document.addEventListener(
+            "componentsLoaded",
+            () => {
+                this.applyTranslations();
+                this.updateButton();
+            }
+        );
     },
 
+
     async loadTranslations() {
+
         try {
+
             const response = await fetch(
                 `/locales/${this.currentLanguage}.json`
             );
 
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                throw new Error(
+                    `Translation file error: ${response.status}`
+                );
             }
 
             this.translations = await response.json();
 
         } catch (error) {
-            console.error("Translation loading error:", error);
+
+            console.error(
+                "Translation loading error:",
+                error
+            );
+
         }
     },
 
+
     getTranslation(key) {
+
         return key.split(".").reduce(
             (object, part) => object?.[part],
             this.translations
         );
+
     },
+
 
     applyTranslations() {
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-            const translation = this.getTranslation(
-                element.dataset.i18n
-            );
 
-            if (translation !== undefined) {
-                element.textContent = translation;
+        document.querySelectorAll("[data-i18n]").forEach(
+            element => {
+
+                const translation = this.getTranslation(
+                    element.dataset.i18n
+                );
+
+                if (translation !== undefined) {
+                    element.textContent = translation;
+                }
+
             }
-        });
+        );
 
-        document.documentElement.lang = this.currentLanguage;
+        document.documentElement.lang =
+            this.currentLanguage;
+
     },
 
+
     async toggle() {
-        this.currentLanguage =
+
+        const nextLanguage =
             this.currentLanguage === "ja" ? "en" : "ja";
+
+        const previousLanguage = this.currentLanguage;
+
+        this.currentLanguage = nextLanguage;
+
+        await this.loadTranslations();
+
+        if (Object.keys(this.translations).length === 0) {
+            this.currentLanguage = previousLanguage;
+            return;
+        }
 
         localStorage.setItem(
             "novexion-language",
             this.currentLanguage
         );
 
-        await this.loadTranslations();
-
         this.applyTranslations();
         this.updateButton();
+
     },
 
+
     updateButton() {
-        const button = document.getElementById("language-toggle");
+
+        const button =
+            document.getElementById("language-toggle");
 
         if (button) {
+
             button.textContent =
-                this.currentLanguage === "ja" ? "EN" : "JA";
+                this.currentLanguage === "ja"
+                    ? "EN"
+                    : "JA";
+
         }
+
     }
+
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    LanguageManager.init();
-});
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        LanguageManager.init();
+    }
+);
+
 
 document.addEventListener("click", event => {
+
     if (event.target.closest("#language-toggle")) {
         LanguageManager.toggle();
     }
+
 });
