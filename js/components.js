@@ -1,7 +1,10 @@
 
 /**
  * NOVEXION - Common Components Loader
+ * Version: 2.0
+ *
  * Loads shared header and footer HTML.
+ * Updates the copyright year automatically.
  */
 
 async function loadComponent(elementId, filePath) {
@@ -29,16 +32,30 @@ async function loadComponent(elementId, filePath) {
     }
 }
 
+
+function updateCopyrightYear() {
+    const yearElement = document.getElementById("copyright-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+}
+
+
 async function loadCommonComponents() {
+
     await Promise.all([
         loadComponent("site-header", "/components/header.html"),
         loadComponent("site-footer", "/components/footer.html")
     ]);
 
+    updateCopyrightYear();
+
     document.dispatchEvent(
         new Event("componentsLoaded")
     );
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
     loadCommonComponents();
