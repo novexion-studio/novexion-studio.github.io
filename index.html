@@ -5,35 +5,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="NOVEXION - Independent Development Studio">
+
+  <meta
+    name="description"
+    content="NOVEXION - Independent Development Studio"
+  >
 
   <title>NOVEXION | Independent Development Studio</title>
 
-  <!-- External CSS -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<script src="/js/components.js"></script>
-<script src="/js/language.js"></script>
 <body>
 
-  <!-- Header -->
-  <header>
-    <a href="index.html" class="logo">NOVEXION</a>
-
-    <nav>
-      <a href="#about">ABOUT</a>
-      <a href="#projects">PROJECTS</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </header>
+  <!-- Common Header -->
+  <div id="site-header"></div>
 
   <main>
 
     <!-- Hero -->
-    <div class="hero">
+    <section class="hero">
 
-      <div class="eyebrow">
+      <div class="eyebrow" data-i18n="hero.eyebrow">
         INDEPENDENT DEVELOPMENT STUDIO
       </div>
 
@@ -43,31 +36,33 @@
         LIMITS.
       </h1>
 
-      <p>
-        Building ideas into experiences.<br>
+      <p data-i18n="hero.description">
+        Building ideas into experiences.
         NOVEXION is an independent development
         studio focused on creating games and technology.
       </p>
 
-      <a href="#projects" class="button">
+      <a href="#projects" class="button" data-i18n="hero.button">
         EXPLORE PROJECTS →
       </a>
 
-    </div>
+    </section>
 
     <!-- About -->
     <section id="about">
 
-      <h2 class="section-title">ABOUT US</h2>
+      <h2 class="section-title" data-i18n="about.title">
+        ABOUT US
+      </h2>
 
-      <div class="section-sub">
+      <div class="section-sub" data-i18n="about.subtitle">
         WHO WE ARE
       </div>
 
-      <p class="about-text">
+      <p class="about-text" data-i18n="about.description">
         NOVEXION is an independent development studio
         dedicated to exploring new ideas through
-        software and game development.<br><br>
+        software and game development.
 
         We aim to create unique experiences by
         combining creativity, technology and innovation.
@@ -78,15 +73,18 @@
     <!-- Projects -->
     <section class="projects" id="projects">
 
-      <h2 class="section-title">PROJECTS</h2>
+      <h2 class="section-title" data-i18n="projects.title">
+        PROJECTS
+      </h2>
 
-      <div class="section-sub">
+      <div class="section-sub" data-i18n="projects.subtitle">
         WHAT WE CREATE
       </div>
 
       <div class="project-grid">
 
-        <a href="aitag/" class="project-card">
+        <!-- AITAG -->
+        <a href="/aitag/" class="project-card">
 
           <div class="project-number">
             PROJECT 001
@@ -94,19 +92,20 @@
 
           <h3>AITAG</h3>
 
-          <p>
+          <p data-i18n="projects.aitag">
             An AI-powered 3D tag game.
             Challenge intelligent opponents
             in an evolving game environment.
           </p>
 
-          <span class="status">
+          <span class="status" data-i18n="projects.status">
             IN DEVELOPMENT
           </span>
 
         </a>
 
-        <a href="shadow-light/" class="project-card">
+        <!-- SHADOW & LIGHT -->
+        <a href="/shadow-light/" class="project-card">
 
           <div class="project-number">
             PROJECT 002
@@ -114,12 +113,12 @@
 
           <h3>SHADOW & LIGHT</h3>
 
-          <p>
+          <p data-i18n="projects.shadow">
             A stealth-based game focused on
             strategy, observation and survival.
           </p>
 
-          <span class="status">
+          <span class="status" data-i18n="projects.status">
             IN DEVELOPMENT
           </span>
 
@@ -132,13 +131,15 @@
     <!-- Contact -->
     <section class="contact" id="contact">
 
-      <h2 class="section-title">CONTACT</h2>
+      <h2 class="section-title" data-i18n="contact.title">
+        CONTACT
+      </h2>
 
-      <div class="section-sub">
+      <div class="section-sub" data-i18n="contact.subtitle">
         GET IN TOUCH
       </div>
 
-      <p>
+      <p data-i18n="contact.description">
         For inquiries and other information.
       </p>
 
@@ -146,10 +147,12 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer>
-    © 2026 NOVEXION. All Rights Reserved.
-  </footer>
+  <!-- Common Footer -->
+  <div id="site-footer"></div>
+
+  <!-- JavaScript -->
+  <script src="/js/components.js"></script>
+  <script src="/js/language.js"></script>
 
 </body>
 </html>
