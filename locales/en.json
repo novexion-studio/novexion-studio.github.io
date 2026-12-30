@@ -10,11 +10,6 @@
     "description": "Building ideas into experiences. NOVEXION is an independent development studio focused on creating games and technology.",
     "button": "EXPLORE PROJECTS →"
   },
-  "about": {
-    "title": "ABOUT US",
-    "subtitle": "WHO WE ARE",
-    "description": "NOVEXION is an independent development studio dedicated to exploring new ideas through software and game development.\n\nWe aim to create unique experiences by combining creativity, technology and innovation."
-  },
   "projects": {
     "title": "PROJECTS",
     "subtitle": "WHAT WE CREATE",
@@ -22,10 +17,8 @@
     "shadow": "A stealth-based game focused on strategy, observation and survival.",
     "status": "IN DEVELOPMENT"
   },
-  "contact": {
-    "title": "CONTACT",
-    "subtitle": "GET IN TOUCH",
-    "description": "For inquiries and other information."
+  "home": {
+    "projectsMore": "VIEW ALL PROJECTS →"
   },
   "footer": {
     "description": "Creating new possibilities through technology."
