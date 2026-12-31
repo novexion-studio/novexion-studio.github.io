@@ -32,5 +32,45 @@
   },
   "footer": {
     "description": "技術を通じて、新しい可能性を創造する。"
+  },
+  "aitag": {
+    "hero": {
+      "description": "AIと人間が競い合う、新しい3D鬼ごっこ。"
+    },
+    "play": {
+      "button": "今すぐプレイ →"
+    },
+    "about": {
+      "title": "AITAGについて",
+      "subtitle": "AIと人間の知能戦",
+      "description": "AITAGは、AI技術を活用した3D鬼ごっこゲームです。追跡者と逃走者、それぞれの立場でAIとの駆け引きを楽しめます。"
+    },
+    "features": {
+      "title": "ゲームの特徴",
+      "subtitle": "AITAGの楽しみ方",
+      "modes": {
+        "title": "多彩な対戦形式",
+        "description": "人間とAI、人間同士、AI同士。3つの対戦形式を楽しめます。"
+      },
+      "roles": {
+        "title": "2つの役割",
+        "description": "追跡者と逃走者、2つの立場で対戦できます。"
+      },
+      "learning": {
+        "title": "機械学習",
+        "description": "学習によって成長するAIとの対戦を楽しめます。"
+      }
+    },
+    "gallery": {
+      "title": "ギャラリー",
+      "subtitle": "ゲーム画面",
+      "description": "スクリーンショットは今後公開予定です。"
+    },
+    "download": {
+      "title": "ダウンロード",
+      "subtitle": "AITAGをプレイしよう",
+      "description": "AITAGのダウンロードはこちら。",
+      "button": "ダウンロードページへ →"
+    }
   }
 }

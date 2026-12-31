@@ -32,5 +32,45 @@
   },
   "footer": {
     "description": "Creating new possibilities through technology."
+  },
+  "aitag": {
+    "hero": {
+      "description": "A new 3D tag game where AI and humans compete."
+    },
+    "play": {
+      "button": "PLAY NOW →"
+    },
+    "about": {
+      "title": "ABOUT AITAG",
+      "subtitle": "A BATTLE OF WITS BETWEEN AI AND HUMANS",
+      "description": "AITAG is a 3D tag game powered by AI technology. Experience strategic gameplay against AI as both the Chaser and the Runner."
+    },
+    "features": {
+      "title": "GAME FEATURES",
+      "subtitle": "WHAT MAKES AITAG UNIQUE",
+      "modes": {
+        "title": "MULTIPLE GAME MODES",
+        "description": "Play in three different modes: Human vs. AI, Human vs. Human, and AI vs. AI."
+      },
+      "roles": {
+        "title": "TWO ROLES",
+        "description": "Play as either the Chaser or the Runner."
+      },
+      "learning": {
+        "title": "MACHINE LEARNING",
+        "description": "Challenge AI opponents that improve through machine learning."
+      }
+    },
+    "gallery": {
+      "title": "GALLERY",
+      "subtitle": "GAME SCREENSHOTS",
+      "description": "Screenshots will be available soon."
+    },
+    "download": {
+      "title": "DOWNLOAD",
+      "subtitle": "START PLAYING AITAG",
+      "description": "Download AITAG here.",
+      "button": "GO TO DOWNLOAD PAGE →"
+    }
   }
 }
