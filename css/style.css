@@ -218,6 +218,7 @@ h1 {
 
     color: var(--text-sub);
     font-size: 15px;
+    white-space: pre-line;
 }
 
 
