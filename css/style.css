@@ -513,43 +513,10 @@ section {
     text-align: center;
 }
 
-/* Download Button */
-.download-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* =========================================
+   DOWNLOAD BUTTON
+========================================= */
 
-    width: min(100%, 520px);
-    min-height: 76px;
-    margin: 32px auto 0;
-    padding: 20px 36px;
-
-    color: #ffffff;
-    background: #087ea4;
-
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    text-align: center;
-
-    border-radius: 4px;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-}
-
-.download-button:hover {
-    background: #0a9bc9;
-    transform: translateY(-3px);
-}
-
-.download-button:active {
-    transform: translateY(0);
-}
-
-/* Download Button */
 .download-button {
     display: flex;
     justify-content: center;
@@ -572,14 +539,16 @@ section {
     border: 2px solid #ffffff;
     border-radius: 0;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease;
+    transition: 0.25s ease;
 }
 
 .download-button:hover {
     color: #080d18;
     background: #ffffff;
+}
+
+.download-button:active {
+    transform: translateY(0);
 }
 
 /* =========================================
