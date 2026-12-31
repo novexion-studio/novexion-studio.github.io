@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "about": "ABOUT",
@@ -35,7 +34,7 @@
   },
   "aitag": {
     "hero": {
-      "description": "OUTSMART THE AI.A new 3D tag game where AI and humans compete."
+      "description": "OUTSMART THE AI. A new 3D tag game where AI and humans compete."
     },
     "play": {
       "button": "PLAY NOW →"
@@ -70,7 +69,24 @@
       "title": "DOWNLOAD",
       "subtitle": "START PLAYING AITAG",
       "description": "Download AITAG here.",
-      "button": "GO TO DOWNLOAD PAGE →"
+      "button": "GO TO DOWNLOAD PAGE →",
+      "eyebrow": "NOVEXION GAME PROJECT 002",
+      "hero": "Download AITAG and start playing.",
+      "versionTitle": "LATEST VERSION",
+      "version": "AITAG 1.0.0",
+      "releaseDate": "Release Date: TBD",
+      "unavailable": "CURRENTLY UNAVAILABLE",
+      "requirementsTitle": "SYSTEM REQUIREMENTS",
+      "requirementsSubtitle": "REQUIRED SYSTEM SPECIFICATIONS",
+      "requirements": {
+        "memory": "Memory",
+        "storage": "Storage"
+      },
+      "getTitle": "DOWNLOAD",
+      "getSubtitle": "GET STARTED WITH AITAG",
+      "oldVersionsTitle": "PREVIOUS VERSIONS",
+      "oldVersionsSubtitle": "PREVIOUS RELEASES",
+      "oldVersionsDescription": "Previous versions are currently unavailable."
     }
   }
 }
