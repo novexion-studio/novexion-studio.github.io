@@ -549,6 +549,13 @@ section {
     transform: translateY(0);
 }
 
+/* Play Now */
+.play-now {
+    display: flex;
+    justify-content: center;
+    padding: 40px 24px 20px;
+}
+
 /* =========================================
    END OF GLOBAL STYLESHEET
 ========================================= */
