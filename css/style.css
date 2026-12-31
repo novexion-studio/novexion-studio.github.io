@@ -1,4 +1,3 @@
-
 /* =========================================
    NOVEXION - Global Stylesheet
    Version: 2.0
@@ -185,16 +184,12 @@ button {
     justify-content: center;
 
     background:
-        radial-gradient(
-            ellipse at 80% 30%,
+        radial-gradient(ellipse at 80% 30%,
             #12365a 0%,
-            transparent 45%
-        ),
-        linear-gradient(
-            135deg,
+            transparent 45%),
+        linear-gradient(135deg,
             #0b1425,
-            #080d18 70%
-        );
+            #080d18 70%);
 }
 
 .eyebrow {
@@ -518,6 +513,26 @@ section {
     text-align: center;
 }
 
+/* Download Button */
+.download-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 32px;
+
+    color: #ffffff;
+    background: #087ea4;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    border-radius: 6px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.download-button:hover {
+    background: #0a9bc9;
+    transform: translateY(-2px);
+}
 
 /* =========================================
    END OF GLOBAL STYLESHEET
