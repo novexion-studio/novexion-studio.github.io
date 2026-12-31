@@ -549,11 +549,37 @@ section {
     transform: translateY(0);
 }
 
-/* Play Now */
-.play-now {
+/* Download Button */
+.download-button {
     display: flex;
     justify-content: center;
-    padding: 40px 24px 20px;
+    align-items: center;
+
+    width: min(100%, 520px);
+    min-height: 76px;
+    margin: 32px auto 0;
+    padding: 20px 36px;
+
+    color: #ffffff;
+    background: transparent;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-align: center;
+
+    border: 2px solid #ffffff;
+    border-radius: 0;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.download-button:hover {
+    color: #080d18;
+    background: #ffffff;
 }
 
 /* =========================================
