@@ -1119,6 +1119,15 @@ section {
     }
 }
 
+/* =========================================
+   13. Privacy Policy & Terms of Service
+========================================= */
+
+.policy-content {
+    white-space: pre-wrap;
+    font-size: 15px;
+    line-height: 1.9;
+}
 
 /* =========================================
    END OF GLOBAL STYLESHEET
