@@ -804,6 +804,70 @@ section {
     display: none;
 }
 
+.account-loading {
+    text-align: center;
+}
+
+.account-card {
+    padding: 32px;
+
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+}
+
+.account-details {
+    margin-bottom: 24px;
+}
+
+.account-details div {
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.account-details div:first-child {
+    padding-top: 0;
+}
+
+.account-details dt {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.account-details dd {
+    margin-top: 4px;
+
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.account-profile-status {
+    margin: 0 0 18px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.account-error {
+    padding: 32px;
+
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+
+    text-align: center;
+}
+
+.account-error p {
+    color: var(--text-sub);
+}
+
+.account-error .button {
+    margin-top: 24px;
+}
+
 .auth-links {
     display: flex;
     justify-content: space-between;

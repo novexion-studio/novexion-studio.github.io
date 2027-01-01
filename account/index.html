@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+
+    <meta name="description"
+        content="NOVEXION account.">
+
+    <title data-i18n="account.pageTitle">
+        Account | NOVEXION
+    </title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Common Header -->
+    <div id="site-header"></div>
+
+    <main>
+        <section class="register-section">
+            <div class="register-container">
+
+                <div class="register-heading">
+                    <div class="hero-eyebrow"
+                        data-i18n="account.eyebrow">
+                        NOVEXION ACCOUNT
+                    </div>
+
+                    <h1 data-i18n="account.title">
+                        アカウント
+                    </h1>
+
+                    <p data-i18n="account.description">
+                        アカウント情報を確認できます。
+                    </p>
+                </div>
+
+                <p class="form-status account-loading"
+                    id="account-loading"
+                    data-i18n="account.loading"
+                    role="status" aria-live="polite">
+                    アカウント情報を確認しています...
+                </p>
+
+                <div class="account-card" id="account-content"
+                    hidden>
+
+                    <dl class="account-details">
+                        <div>
+                            <dt data-i18n="account.emailLabel">
+                                メールアドレス
+                            </dt>
+                            <dd id="account-email"></dd>
+                        </div>
+
+                        <div>
+                            <dt data-i18n="account.usernameLabel">
+                                ユーザー名
+                            </dt>
+                            <dd id="account-username"></dd>
+                        </div>
+
+                        <div>
+                            <dt data-i18n="account.createdAtLabel">
+                                アカウント作成日
+                            </dt>
+                            <dd id="account-created-at"></dd>
+                        </div>
+                    </dl>
+
+                    <p class="account-profile-status"
+                        id="account-profile-status"
+                        role="status" aria-live="polite" hidden></p>
+
+                    <button
+                        class="register-submit"
+                        id="account-logout"
+                        type="button"
+                        aria-busy="false">
+                        <span data-i18n="account.logout">
+                            ログアウト
+                        </span>
+                    </button>
+
+                    <p class="form-status form-status-error"
+                        id="account-logout-error"
+                        role="alert"
+                        aria-live="assertive"
+                        hidden></p>
+                </div>
+
+                <div class="account-error" id="account-error"
+                    role="alert" aria-live="assertive" hidden>
+                    <p id="account-error-message"></p>
+
+                    <a
+                        class="button"
+                        href="/login/"
+                        data-i18n="account.loginLink">
+                        ログインへ
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Common Footer -->
+    <div id="site-footer"></div>
+
+    <!-- JavaScript -->
+    <script src="/js/components.js"></script>
+    <script src="/js/language.js"></script>
+    <script type="module" src="/js/account.js"></script>
+
+</body>
+</html>

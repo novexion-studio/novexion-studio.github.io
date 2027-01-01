@@ -89,6 +89,24 @@
     "logout": "ログアウト",
     "profileMenu": "プロフィールメニュー"
   },
+  "account": {
+    "pageTitle": "アカウント | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "アカウント",
+    "description": "アカウント情報を確認できます。",
+    "loading": "アカウント情報を確認しています...",
+    "emailLabel": "メールアドレス",
+    "usernameLabel": "ユーザー名",
+    "createdAtLabel": "アカウント作成日",
+    "unavailable": "未設定",
+    "profileUnavailable": "プロフィール情報を取得できませんでした。",
+    "logout": "ログアウト",
+    "loginLink": "ログインへ",
+    "errors": {
+      "sessionCheck": "ログイン状態を確認できませんでした。",
+      "logout": "ログアウトに失敗しました。時間をおいて再試行してください。"
+    }
+  },
   "login": {
     "pageTitle": "ログイン | NOVEXION",
     "eyebrow": "NOVEXION ACCOUNT",

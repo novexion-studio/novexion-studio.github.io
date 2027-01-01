@@ -89,6 +89,24 @@
     "logout": "Logout",
     "profileMenu": "Profile menu"
   },
+  "account": {
+    "pageTitle": "Account | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "Account",
+    "description": "View your account information.",
+    "loading": "Checking account information...",
+    "emailLabel": "Email address",
+    "usernameLabel": "Username",
+    "createdAtLabel": "Account created",
+    "unavailable": "Unavailable",
+    "profileUnavailable": "Unable to load profile information.",
+    "logout": "Logout",
+    "loginLink": "Go to login",
+    "errors": {
+      "sessionCheck": "Unable to check your login status.",
+      "logout": "Unable to log out. Please try again later."
+    }
+  },
   "login": {
     "pageTitle": "Login | NOVEXION",
     "eyebrow": "NOVEXION ACCOUNT",
