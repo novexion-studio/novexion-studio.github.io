@@ -844,6 +844,20 @@ section {
     word-break: break-word;
 }
 
+.account-change-link {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.account-change-link:hover {
+    color: var(--accent-hover);
+}
+
 .account-profile-status {
     margin: 0 0 18px;
 
@@ -866,6 +880,37 @@ section {
 
 .account-error .button {
     margin-top: 24px;
+}
+
+.account-current {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+}
+
+.account-current span {
+    display: block;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.account-current strong {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-main);
+    word-break: break-word;
+}
+
+.account-back-link {
+    display: block;
+    width: fit-content;
+
+    margin: 24px auto 0;
 }
 
 .auth-links {

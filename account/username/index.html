@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+
+    <title data-i18n="accountEdit.usernamePageTitle">
+        Change Username | NOVEXION
+    </title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main data-account-mode="username">
+        <section class="register-section">
+            <div class="register-container">
+
+                <div class="register-heading">
+                    <div class="hero-eyebrow"
+                        data-i18n="accountEdit.eyebrow">
+                        NOVEXION ACCOUNT
+                    </div>
+
+                    <h1 data-i18n="accountEdit.usernameTitle">
+                        ユーザー名を変更
+                    </h1>
+                </div>
+
+                <div class="account-current"
+                    id="account-current">
+                    <span data-i18n="accountEdit.currentUsername">
+                        現在のユーザー名
+                    </span>
+                    <strong id="account-current-value"></strong>
+                </div>
+
+                <form class="register-form" id="account-edit-form"
+                    novalidate>
+
+                    <div class="form-field">
+                        <label for="account-edit-value"
+                            data-i18n="accountEdit.newUsernameLabel">
+                            新しいユーザー名
+                        </label>
+
+                        <input
+                            id="account-edit-value"
+                            name="value"
+                            type="text"
+                            minlength="1"
+                            maxlength="32"
+                            autocomplete="username"
+                            aria-describedby="account-edit-error"
+                            required
+                        >
+                    </div>
+
+                    <p class="form-status" id="account-edit-status"
+                        role="status" aria-live="polite" hidden></p>
+
+                    <button
+                        class="register-submit"
+                        id="account-edit-submit"
+                        type="submit"
+                        aria-busy="false">
+                        <span data-i18n="accountEdit.submit">
+                            変更する
+                        </span>
+                    </button>
+
+                    <p class="form-status form-status-error"
+                        id="account-edit-error"
+                        role="alert"
+                        aria-live="assertive"
+                        hidden></p>
+                </form>
+
+                <a
+                    class="auth-link account-back-link"
+                    href="/account/"
+                    data-i18n="accountEdit.back">
+                    アカウントページへ戻る
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="/js/components.js"></script>
+    <script src="/js/language.js"></script>
+    <script type="module" src="/js/account-edit.js"></script>
+
+</body>
+</html>
