@@ -68,6 +68,29 @@
       "unexpected": "登録処理に失敗しました。時間をおいて再試行してください。"
     }
   },
+  "login": {
+    "pageTitle": "ログイン | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "ログイン",
+    "description": "NOVEXIONアカウントにログインします。",
+    "emailLabel": "メールアドレス",
+    "passwordLabel": "パスワード",
+    "submit": "ログイン",
+    "processing": "ログイン処理を行っています...",
+    "passwordReset": "パスワードを忘れた場合",
+    "register": "新規アカウント登録",
+    "errors": {
+      "email": "正しいメールアドレスを入力してください。",
+      "passwordLength": "パスワードは8文字以上で入力してください。",
+      "emailNotConfirmed": "メールアドレスの認証が完了していません。",
+      "invalidCredentials": "メールアドレスまたはパスワードが正しくありません。",
+      "rateLimited": "リクエストが多すぎます。しばらく待ってから再試行してください。",
+      "network": "通信エラーが発生しました。ネットワークを確認して再試行してください。",
+      "sessionCheck": "ログイン状態を確認できませんでした。",
+      "passwordResetUnavailable": "パスワード再設定機能は現在利用できません。",
+      "unexpected": "ログインできませんでした。時間をおいて再試行してください。"
+    }
+  },
   "aitag": {
     "hero": {
       "description": "AIを出し抜け。AIと人間が競い合う、新しい3D鬼ごっこ。"

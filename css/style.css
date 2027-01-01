@@ -725,6 +725,29 @@ section {
     margin-bottom: 12px;
 }
 
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 24px;
+}
+
+.auth-link {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.auth-link:hover {
+    color: var(--accent-hover);
+}
+
+.auth-link-disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
 @media (max-width: 600px) {
     .register-section {
         align-items: flex-start;
@@ -735,6 +758,11 @@ section {
     .register-form,
     .register-result {
         padding: 24px 20px;
+    }
+
+    .auth-links {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 

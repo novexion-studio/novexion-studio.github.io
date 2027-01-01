@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+
+    <meta name="description"
+        content="Log in to NOVEXION.">
+
+    <title data-i18n="login.pageTitle">
+        Login | NOVEXION
+    </title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Common Header -->
+    <div id="site-header"></div>
+
+    <main>
+        <section class="register-section">
+            <div class="register-container">
+
+                <div class="register-heading">
+                    <div class="hero-eyebrow"
+                        data-i18n="login.eyebrow">
+                        NOVEXION ACCOUNT
+                    </div>
+
+                    <h1 data-i18n="login.title">
+                        ログイン
+                    </h1>
+
+                    <p data-i18n="login.description">
+                        NOVEXIONアカウントにログインします。
+                    </p>
+                </div>
+
+                <form class="register-form" id="login-form"
+                    novalidate>
+
+                    <div class="form-field">
+                        <label for="login-email"
+                            data-i18n="login.emailLabel">
+                            メールアドレス
+                        </label>
+
+                        <input
+                            id="login-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            aria-describedby="login-error"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="login-password"
+                            data-i18n="login.passwordLabel">
+                            パスワード
+                        </label>
+
+                        <input
+                            id="login-password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            aria-describedby="login-error"
+                            required
+                        >
+                    </div>
+
+                    <p class="form-status" id="login-status"
+                        role="status" aria-live="polite" hidden></p>
+
+                    <button class="register-submit" type="submit"
+                        id="login-submit">
+                        <span data-i18n="login.submit">
+                            ログイン
+                        </span>
+                    </button>
+
+                    <p class="form-status form-status-error"
+                        id="login-error"
+                        role="alert" aria-live="assertive" hidden></p>
+
+                    <div class="auth-links">
+                        <a
+                            class="auth-link auth-link-disabled"
+                            id="password-reset-link"
+                            href="/login/#password-reset"
+                            aria-disabled="true"
+                            data-i18n="login.passwordReset"
+                        >
+                            パスワードを忘れた場合
+                        </a>
+
+                        <a
+                            class="auth-link"
+                            href="/register/"
+                            data-i18n="login.register"
+                        >
+                            新規アカウント登録
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Common Footer -->
+    <div id="site-footer"></div>
+
+    <!-- JavaScript -->
+    <script src="/js/components.js"></script>
+    <script src="/js/language.js"></script>
+    <script type="module" src="/js/login.js"></script>
+
+</body>
+</html>

@@ -68,6 +68,29 @@
       "unexpected": "Registration failed. Please try again later."
     }
   },
+  "login": {
+    "pageTitle": "Login | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "Login",
+    "description": "Log in to your NOVEXION account.",
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "submit": "Login",
+    "processing": "Processing login...",
+    "passwordReset": "Forgot your password?",
+    "register": "Create an account",
+    "errors": {
+      "email": "Enter a valid email address.",
+      "passwordLength": "Enter a password with at least 8 characters.",
+      "emailNotConfirmed": "Your email address has not been verified.",
+      "invalidCredentials": "The email address or password is incorrect.",
+      "rateLimited": "Too many requests. Please wait and try again.",
+      "network": "A network error occurred. Check your connection and try again.",
+      "sessionCheck": "Unable to check your login status.",
+      "passwordResetUnavailable": "Password reset is not currently available.",
+      "unexpected": "Unable to log in. Please try again later."
+    }
+  },
   "aitag": {
     "hero": {
       "description": "OUTSMART THE AI. A new 3D tag game where AI and humans compete."
