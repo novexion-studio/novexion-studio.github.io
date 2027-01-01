@@ -21,6 +21,19 @@ let activeUserId = null;
 let authStateVersion = 0;
 let logoutInProgress = false;
 
+function clearRegistrationStateFlags() {
+    try {
+        sessionStorage.removeItem(
+            "novexion-register-pending"
+        );
+        sessionStorage.removeItem(
+            "novexion-register-confirmed"
+        );
+    } catch {
+        // Authentication state is handled by Supabase.
+    }
+}
+
 function getText(key) {
     if (
         typeof LanguageManager !== "undefined"
@@ -207,6 +220,7 @@ async function handleLogout() {
             return;
         }
 
+        clearRegistrationStateFlags();
         window.location.assign("/");
     } catch {
         logoutInProgress = false;
@@ -284,6 +298,7 @@ export function initAuthHeader() {
 
             if (event === "SIGNED_OUT") {
                 authStateVersion += 1;
+                clearRegistrationStateFlags();
                 showLoggedOut();
             }
         }

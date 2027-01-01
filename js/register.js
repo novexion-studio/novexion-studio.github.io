@@ -17,6 +17,8 @@ const resultTitleElement =
     document.getElementById("register-result-title");
 const resultMessageElement =
     document.getElementById("register-result-message");
+const loginLinkElement =
+    document.getElementById("register-login-link");
 
 const fields = {
     username: document.getElementById("register-username"),
@@ -119,12 +121,17 @@ function setFormDisabled(isDisabled) {
     submitButton.disabled = isDisabled;
 }
 
-function showResult(titleKey, messageKey) {
+function showResult(
+    titleKey,
+    messageKey,
+    showLoginLink = false
+) {
     currentResultTitleKey = titleKey;
     currentResultMessageKey = messageKey;
 
     resultTitleElement.textContent = getText(titleKey);
     resultMessageElement.textContent = getText(messageKey);
+    loginLinkElement.hidden = !showLoginLink;
     resultElement.hidden = false;
     resultElement.tabIndex = -1;
     resultElement.focus();
@@ -413,7 +420,8 @@ function handleAuthenticatedSession(session) {
     setFormDisabled(true);
     showResult(
         "register.authSuccessTitle",
-        "register.authSuccessMessage"
+        "register.authSuccessMessage",
+        true
     );
 }
 
@@ -504,7 +512,8 @@ async function restoreConfirmedRegistration() {
         setFormDisabled(true);
         showResult(
             "register.authSuccessTitle",
-            "register.authSuccessMessage"
+            "register.authSuccessMessage",
+            true
         );
     } catch {
         clearConfirmedRegistration();

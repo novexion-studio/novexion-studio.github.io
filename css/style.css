@@ -725,6 +725,15 @@ section {
     margin-bottom: 12px;
 }
 
+.register-login-link {
+    display: inline-block;
+    margin-top: 24px;
+}
+
+.register-login-link[hidden] {
+    display: none;
+}
+
 .auth-links {
     display: flex;
     justify-content: space-between;
