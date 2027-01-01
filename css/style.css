@@ -1,6 +1,6 @@
 /* =========================================
    NOVEXION - Global Stylesheet
-   Version: 2.0
+   Version: 2.1
 ========================================= */
 
 
@@ -192,7 +192,7 @@ button {
             #080d18 70%);
 }
 
-.eyebrow {
+.hero-eyebrow {
     color: var(--accent);
 
     font-size: 12px;
@@ -472,7 +472,7 @@ section {
         padding: 80px 7%;
     }
 
-    .eyebrow {
+    .hero-eyebrow {
         font-size: 10px;
         letter-spacing: 3px;
     }
@@ -513,6 +513,27 @@ section {
     text-align: center;
 }
 
+
+/* =========================================
+   PREVIOUS VERSIONS
+========================================= */
+
+.old-versions {
+    background: var(--bg-section);
+}
+
+.old-versions [data-version-history] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.old-versions [data-version-empty] {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
 /* =========================================
    DOWNLOAD BUTTON
 ========================================= */
@@ -524,32 +545,43 @@ section {
 
     width: min(100%, 520px);
     min-height: 76px;
+
     margin: 32px auto 0;
     padding: 20px 36px;
 
-    color: #ffffff;
+    color: var(--text-main);
     background: transparent;
 
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    text-decoration: none;
     text-align: center;
 
-    border: 2px solid #ffffff;
+    border: 2px solid var(--text-main);
     border-radius: 0;
 
+    cursor: pointer;
     transition: 0.25s ease;
 }
 
-.download-button:hover {
-    color: #080d18;
-    background: #ffffff;
+.download-button:hover:not(:disabled) {
+    color: var(--bg-main);
+    background: var(--text-main);
 }
 
-.download-button:active {
-    transform: translateY(0);
+.download-button:active:not(:disabled) {
+    transform: scale(0.98);
 }
+
+.download-button:disabled {
+    color: var(--text-muted);
+    border-color: var(--border-card);
+    background: transparent;
+
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
 
 /* =========================================
    END OF GLOBAL STYLESHEET
