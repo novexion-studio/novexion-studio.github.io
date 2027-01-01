@@ -1125,10 +1125,10 @@ section {
 
 .policy-content {
     white-space: pre-wrap;
-    font-size: 15px;
-    line-height: 1.9;
+    overflow-wrap: anywhere;
+    padding-left: 1.5em;
+    text-indent: -1.5em;
 }
-
 /* =========================================
    END OF GLOBAL STYLESHEET
 ========================================= */
