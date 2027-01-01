@@ -584,5 +584,161 @@ section {
 
 
 /* =========================================
+   REGISTER
+========================================= */
+
+.register-section {
+    min-height: calc(100vh - var(--header-height));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at 50% 20%,
+            #12365a 0%,
+            transparent 45%),
+        var(--bg-main);
+}
+
+.register-container {
+    width: min(100%, 560px);
+}
+
+.register-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.register-heading .hero-eyebrow {
+    margin-bottom: 14px;
+}
+
+.register-heading h1 {
+    margin-bottom: 12px;
+
+    font-size: clamp(32px, 6vw, 46px);
+}
+
+.register-heading p {
+    color: var(--text-sub);
+}
+
+.register-form {
+    padding: 32px;
+
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+}
+
+.form-field {
+    margin-bottom: 22px;
+}
+
+.form-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-field input {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 10px 12px;
+
+    color: var(--text-main);
+    background: var(--bg-main);
+
+    border: 1px solid var(--border-card);
+    border-radius: 0;
+
+    outline: none;
+}
+
+.form-field input:focus {
+    border-color: var(--accent);
+}
+
+.form-field input:disabled {
+    opacity: 0.65;
+}
+
+.field-hint {
+    margin-top: 6px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.register-submit {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    color: var(--bg-main);
+    background: var(--accent);
+
+    border: 1px solid var(--accent);
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.register-submit:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.register-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.form-status,
+.register-result {
+    margin-top: 18px;
+
+    color: var(--text-sub);
+    font-size: 14px;
+}
+
+.form-status-error {
+    color: #ff8f91;
+}
+
+.register-result {
+    padding: 32px;
+
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    text-align: center;
+}
+
+.register-result h2 {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .register-section {
+        align-items: flex-start;
+
+        padding: 65px 7%;
+    }
+
+    .register-form,
+    .register-result {
+        padding: 24px 20px;
+    }
+}
+
+
+/* =========================================
    END OF GLOBAL STYLESHEET
 ========================================= */

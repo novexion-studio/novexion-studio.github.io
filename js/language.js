@@ -26,6 +26,14 @@ const LanguageManager = {
         this.applyTranslations();
         this.updateButton();
 
+        document.dispatchEvent(
+            new CustomEvent("languageReady", {
+                detail: {
+                    language: this.currentLanguage
+                }
+            })
+        );
+
         document.addEventListener(
             "componentsLoaded",
             () => {

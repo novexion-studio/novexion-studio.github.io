@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+
+    <meta name="description"
+        content="Create a NOVEXION account.">
+
+    <title data-i18n="register.pageTitle">
+        Register | NOVEXION
+    </title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Common Header -->
+    <div id="site-header"></div>
+
+    <main>
+        <section class="register-section">
+            <div class="register-container">
+
+                <div class="register-heading">
+                    <div class="hero-eyebrow"
+                        data-i18n="register.eyebrow">
+                        NOVEXION ACCOUNT
+                    </div>
+
+                    <h1 data-i18n="register.title">
+                        新規登録
+                    </h1>
+
+                    <p data-i18n="register.description">
+                        NOVEXIONアカウントを作成します。
+                    </p>
+                </div>
+
+                <form class="register-form" id="register-form"
+                    novalidate>
+
+                    <div class="form-field">
+                        <label for="register-username"
+                            data-i18n="register.usernameLabel">
+                            ユーザー名
+                        </label>
+
+                        <input
+                            id="register-username"
+                            name="username"
+                            type="text"
+                            minlength="1"
+                            maxlength="32"
+                            autocomplete="username"
+                            aria-describedby="register-username-hint register-error"
+                            required
+                        >
+
+                        <p class="field-hint"
+                            id="register-username-hint"
+                            data-i18n="register.usernameHint">
+                            1～32文字
+                        </p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="register-email"
+                            data-i18n="register.emailLabel">
+                            メールアドレス
+                        </label>
+
+                        <input
+                            id="register-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            aria-describedby="register-error"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="register-password"
+                            data-i18n="register.passwordLabel">
+                            パスワード
+                        </label>
+
+                        <input
+                            id="register-password"
+                            name="password"
+                            type="password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            aria-describedby="register-password-hint register-error"
+                            required
+                        >
+
+                        <p class="field-hint"
+                            id="register-password-hint"
+                            data-i18n="register.passwordHint">
+                            8文字以上
+                        </p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="register-password-confirm"
+                            data-i18n="register.passwordConfirmLabel">
+                            パスワード確認
+                        </label>
+
+                        <input
+                            id="register-password-confirm"
+                            name="passwordConfirm"
+                            type="password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            aria-describedby="register-error"
+                            required
+                        >
+                    </div>
+
+                    <p class="form-status" id="register-status"
+                        role="status" aria-live="polite" hidden></p>
+
+                    <button class="register-submit" type="submit"
+                        id="register-submit">
+                        <span data-i18n="register.submit">
+                            アカウントを作成
+                        </span>
+                    </button>
+
+                    <p class="form-status form-status-error"
+                        id="register-error"
+                        role="alert" aria-live="assertive" hidden></p>
+                </form>
+
+                <div class="register-result" id="register-result"
+                    role="status" aria-live="polite" hidden>
+                    <h2 id="register-result-title"></h2>
+                    <p id="register-result-message"></p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Common Footer -->
+    <div id="site-footer"></div>
+
+    <!-- JavaScript -->
+    <script src="/js/components.js"></script>
+    <script src="/js/language.js"></script>
+    <script>
+        (() => {
+            const searchParams = new URLSearchParams(
+                window.location.search
+            );
+            const hashParams = new URLSearchParams(
+                window.location.hash.replace(/^#/, "")
+            );
+
+            const code = searchParams.get("code");
+            const tokenHash =
+                searchParams.get("token_hash")
+                ?? hashParams.get("token_hash");
+            const accessToken =
+                hashParams.get("access_token");
+            const error =
+                searchParams.get("error")
+                ?? hashParams.get("error");
+            const errorCode =
+                searchParams.get("error_code")
+                ?? hashParams.get("error_code");
+            const errorDescription =
+                searchParams.get("error_description")
+                ?? hashParams.get("error_description");
+
+            window.NOVEXION_AUTH_CALLBACK_CONTEXT =
+                Object.freeze({
+                    hasCallback: Boolean(
+                        code || tokenHash || accessToken
+                    ),
+                    hasError: Boolean(
+                        error || errorCode || errorDescription
+                    ),
+                    error,
+                    errorCode,
+                    errorDescription
+                });
+        })();
+    </script>
+    <script type="module" src="/js/register.js"></script>
+
+</body>
+</html>

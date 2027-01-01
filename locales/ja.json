@@ -32,6 +32,42 @@
   "footer": {
     "description": "技術を通じて、新しい可能性を創造する。"
   },
+  "register": {
+    "pageTitle": "新規登録 | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "新規登録",
+    "description": "NOVEXIONアカウントを作成します。",
+    "usernameLabel": "ユーザー名",
+    "usernameHint": "1～32文字",
+    "emailLabel": "メールアドレス",
+    "passwordLabel": "パスワード",
+    "passwordHint": "8文字以上",
+    "passwordConfirmLabel": "パスワード確認",
+    "submit": "アカウントを作成",
+    "processing": "登録処理を行っています...",
+    "authChecking": "認証状態を確認しています...",
+    "pendingTitle": "登録受付完了",
+    "pendingMessage": "登録処理を受け付けました。メール認証が必要です。",
+    "authSuccessTitle": "メール認証完了",
+    "authSuccessMessage": "メール認証が完了しました。",
+    "authFailedTitle": "メール認証に失敗しました",
+    "authFailedMessage": "メール認証を完了できませんでした。認証リンクを確認してください。",
+    "authExpiredTitle": "認証リンクの有効期限が切れています",
+    "authExpiredMessage": "メール認証リンクの有効期限が切れています。登録をやり直してください。",
+    "authCheckFailedTitle": "認証状態を確認できませんでした",
+    "authCheckFailedMessage": "認証状態を確認できませんでした。認証リンクを開き直してください。",
+    "errors": {
+      "usernameLength": "ユーザー名は1～32文字で入力してください。",
+      "email": "正しいメールアドレスを入力してください。",
+      "passwordLength": "パスワードは8文字以上で入力してください。",
+      "passwordMismatch": "パスワードが一致しません。",
+      "usernameDuplicate": "このユーザー名は既に使用されています。別のユーザー名を入力してください。",
+      "emailRegistered": "このメールアドレスは既に登録されている可能性があります。",
+      "rateLimited": "リクエストが多すぎます。しばらく待ってから再試行してください。",
+      "network": "通信エラーが発生しました。ネットワークを確認して再試行してください。",
+      "unexpected": "登録処理に失敗しました。時間をおいて再試行してください。"
+    }
+  },
   "aitag": {
     "hero": {
       "description": "AIを出し抜け。AIと人間が競い合う、新しい3D鬼ごっこ。"

@@ -32,6 +32,42 @@
   "footer": {
     "description": "Creating new possibilities through technology."
   },
+  "register": {
+    "pageTitle": "Register | NOVEXION",
+    "eyebrow": "NOVEXION ACCOUNT",
+    "title": "Create Account",
+    "description": "Create your NOVEXION account.",
+    "usernameLabel": "Username",
+    "usernameHint": "1-32 characters",
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "passwordHint": "At least 8 characters",
+    "passwordConfirmLabel": "Confirm password",
+    "submit": "Create account",
+    "processing": "Processing registration...",
+    "authChecking": "Checking verification status...",
+    "pendingTitle": "Registration received",
+    "pendingMessage": "Your registration request was received. Email verification is required.",
+    "authSuccessTitle": "Email verified",
+    "authSuccessMessage": "Your email address has been verified.",
+    "authFailedTitle": "Email verification failed",
+    "authFailedMessage": "Email verification could not be completed. Please check the verification link.",
+    "authExpiredTitle": "Verification link expired",
+    "authExpiredMessage": "The email verification link has expired. Please register again.",
+    "authCheckFailedTitle": "Unable to check verification status",
+    "authCheckFailedMessage": "Unable to check your verification status. Please open the verification link again.",
+    "errors": {
+      "usernameLength": "Enter a username between 1 and 32 characters.",
+      "email": "Enter a valid email address.",
+      "passwordLength": "Enter a password with at least 8 characters.",
+      "passwordMismatch": "Passwords do not match.",
+      "usernameDuplicate": "This username is already in use. Please choose another username.",
+      "emailRegistered": "This email address may already be registered.",
+      "rateLimited": "Too many requests. Please wait and try again.",
+      "network": "A network error occurred. Check your connection and try again.",
+      "unexpected": "Registration failed. Please try again later."
+    }
+  },
   "aitag": {
     "hero": {
       "description": "OUTSMART THE AI. A new 3D tag game where AI and humans compete."
