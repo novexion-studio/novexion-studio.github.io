@@ -56,6 +56,18 @@ async function loadCommonComponents() {
     document.dispatchEvent(
         new Event("componentsLoaded")
     );
+
+    try {
+        const authHeader =
+            await import("/js/auth-header.js");
+
+        authHeader.initAuthHeader();
+    } catch (error) {
+        console.error(
+            "Authentication header initialization error:",
+            error
+        );
+    }
 }
 
 

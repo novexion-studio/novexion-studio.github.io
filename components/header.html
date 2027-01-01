@@ -33,7 +33,61 @@
                     EN
                 </button>
 
-                <!-- LOGIN will be added later -->
+                <div class="header-auth" id="header-auth"
+                    aria-live="polite">
+
+                    <div class="auth-header-links"
+                        id="auth-header-links" hidden>
+                        <a href="/login/"
+                            data-i18n="auth.login">
+                            ログイン
+                        </a>
+
+                        <a href="/register/"
+                            data-i18n="auth.register">
+                            新規登録
+                        </a>
+                    </div>
+
+                    <div class="profile-menu"
+                        id="profile-menu" hidden>
+
+                        <button
+                            class="profile-button"
+                            id="profile-menu-button"
+                            type="button"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="profile-menu-dropdown"
+                        >
+                            <span id="profile-initial"
+                                aria-hidden="true"></span>
+                        </button>
+
+                        <div
+                            class="profile-dropdown"
+                            id="profile-menu-dropdown"
+                            role="menu"
+                            hidden>
+
+                            <a
+                                id="profile-account-link"
+                                href="/account/"
+                                role="menuitem"
+                                data-i18n="auth.account">
+                                アカウント
+                            </a>
+
+                            <button
+                                id="logout-button"
+                                type="button"
+                                role="menuitem"
+                                data-i18n="auth.logout">
+                                ログアウト
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
             </div>
 

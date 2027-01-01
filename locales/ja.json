@@ -44,6 +44,8 @@
     "passwordHint": "8文字以上",
     "passwordConfirmLabel": "パスワード確認",
     "submit": "アカウントを作成",
+    "loginPrompt": "すでにアカウントをお持ちですか？",
+    "loginLink": "ログイン",
     "processing": "登録処理を行っています...",
     "authChecking": "認証状態を確認しています...",
     "pendingTitle": "登録受付完了",
@@ -67,6 +69,13 @@
       "network": "通信エラーが発生しました。ネットワークを確認して再試行してください。",
       "unexpected": "登録処理に失敗しました。時間をおいて再試行してください。"
     }
+  },
+  "auth": {
+    "login": "ログイン",
+    "register": "新規登録",
+    "account": "アカウント",
+    "logout": "ログアウト",
+    "profileMenu": "プロフィールメニュー"
   },
   "login": {
     "pageTitle": "ログイン | NOVEXION",

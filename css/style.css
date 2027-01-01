@@ -748,6 +748,117 @@ section {
     cursor: not-allowed;
 }
 
+.auth-links-register {
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-links-register span {
+    color: var(--text-sub);
+    font-size: 13px;
+}
+
+.header-auth {
+    display: flex;
+    align-items: center;
+}
+
+.auth-header-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-header-links[hidden],
+.profile-menu[hidden],
+.profile-dropdown[hidden] {
+    display: none;
+}
+
+.auth-header-links a {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.auth-header-links a:hover {
+    color: var(--accent-hover);
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: var(--bg-main);
+    background: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.profile-button:hover {
+    background: var(--accent-hover);
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 180px;
+    max-width: calc(100vw - 24px);
+
+    padding: 8px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+
+    color: var(--text-sub);
+    background: transparent;
+
+    border: 0;
+
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover,
+.profile-dropdown a:focus,
+.profile-dropdown button:focus {
+    color: var(--text-main);
+    background: var(--bg-section);
+    outline: none;
+}
+
+.profile-dropdown button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 @media (max-width: 600px) {
     .register-section {
         align-items: flex-start;
@@ -763,6 +874,23 @@ section {
     .auth-links {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .auth-links-register {
+        align-items: center;
+    }
+
+    .auth-header-links {
+        gap: 8px;
+    }
+
+    .auth-header-links a {
+        font-size: 9px;
+    }
+
+    .profile-button {
+        width: 32px;
+        height: 32px;
     }
 }
 

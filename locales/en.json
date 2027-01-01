@@ -44,6 +44,8 @@
     "passwordHint": "At least 8 characters",
     "passwordConfirmLabel": "Confirm password",
     "submit": "Create account",
+    "loginPrompt": "Already have an account?",
+    "loginLink": "Login",
     "processing": "Processing registration...",
     "authChecking": "Checking verification status...",
     "pendingTitle": "Registration received",
@@ -67,6 +69,13 @@
       "network": "A network error occurred. Check your connection and try again.",
       "unexpected": "Registration failed. Please try again later."
     }
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "account": "Account",
+    "logout": "Logout",
+    "profileMenu": "Profile menu"
   },
   "login": {
     "pageTitle": "Login | NOVEXION",
