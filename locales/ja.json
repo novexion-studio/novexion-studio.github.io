@@ -81,7 +81,8 @@
       "requirementsSubtitle": "必要なシステム環境",
       "requirements": {
         "memory": "メモリ",
-        "storage": "ストレージ"
+        "storage": "ストレージ",
+        "storageValue": "2 GBの空き容量"
       },
       "getTitle": "ダウンロード",
       "getSubtitle": "AITAGを始めよう",

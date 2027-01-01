@@ -81,7 +81,8 @@
       "requirementsSubtitle": "REQUIRED SYSTEM SPECIFICATIONS",
       "requirements": {
         "memory": "Memory",
-        "storage": "Storage"
+        "storage": "Storage",
+        "storageValue": "2 GB free space"
       },
       "getTitle": "DOWNLOAD",
       "getSubtitle": "GET STARTED WITH AITAG",
