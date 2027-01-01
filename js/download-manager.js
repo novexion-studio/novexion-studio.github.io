@@ -1,13 +1,10 @@
 
 /**
  * NOVEXION - Download Manager
- * Version: 2.1
+ * Version: 2.2
  *
  * Common download management system.
  * Supports multiple games and Japanese / English.
- *
- * JSON source:
- * /data/games/{game-id}/versions.json
  */
 
 const DownloadManager = {
@@ -38,19 +35,27 @@ const DownloadManager = {
         }
     },
 
-
     // =========================================
     // Language
     // =========================================
 
     getLanguage() {
-        return window.LanguageManager?.currentLanguage === "en"
-            ? "en"
-            : "ja";
+
+        // LanguageManager is declared with const,
+        // so window.LanguageManager cannot access it.
+
+        if (
+            typeof LanguageManager !== "undefined" &&
+            LanguageManager.currentLanguage === "en"
+        ) {
+            return "en";
+        }
+
+        return "ja";
     },
 
-
     getText(key) {
+
         const language = this.getLanguage();
 
         return (
@@ -60,12 +65,12 @@ const DownloadManager = {
         );
     },
 
-
     // =========================================
     // Game Information
     // =========================================
 
     getGameName(data) {
+
         const language = this.getLanguage();
 
         if (typeof data.gameName === "string") {
@@ -80,12 +85,12 @@ const DownloadManager = {
         );
     },
 
-
     // =========================================
     // Date
     // =========================================
 
     formatDate(dateString) {
+
         if (!dateString) {
             return this.getText("dateTBD");
         }
@@ -122,25 +127,25 @@ const DownloadManager = {
         ).format(date);
     },
 
-
     // =========================================
-    // Version Status
+    // Status
     // =========================================
 
     getStatus(version) {
+
         if (version.released !== true) {
             return "development";
         }
 
-        else if (version.available !== true) {
+        if (version.available !== true) {
             return "unavailable";
         }
 
         return "released";
     },
 
-
     isDownloadAvailable(version) {
+
         if (
             this.getStatus(version) !== "released" ||
             typeof version.downloadUrl !== "string" ||
@@ -151,24 +156,24 @@ const DownloadManager = {
 
         try {
             const url = new URL(version.downloadUrl);
-
             return url.protocol === "https:";
         } catch {
             return false;
         }
     },
 
-
     // =========================================
     // Initialization
     // =========================================
 
     async init() {
+
         const roots = document.querySelectorAll(
             "[data-version-source]"
         );
 
         for (const root of roots) {
+
             const instance = {
                 root,
                 data: null
@@ -187,15 +192,17 @@ const DownloadManager = {
                 this.renderAll();
             }
         );
-    },
 
+    },
 
     // =========================================
     // Load JSON
     // =========================================
 
     async loadVersions(instance) {
+
         try {
+
             const source =
                 instance.root.dataset.versionSource;
 
@@ -204,7 +211,7 @@ const DownloadManager = {
             }
 
             const response = await fetch(source, {
-                cache: "no-cache"
+                cache: "no-store"
             });
 
             if (!response.ok) {
@@ -218,14 +225,13 @@ const DownloadManager = {
                 !Array.isArray(data.versions) ||
                 typeof data.gameId !== "string"
             ) {
-                throw new Error(
-                    "Invalid versions.json structure."
-                );
+                throw new Error("Invalid versions.json structure.");
             }
 
             instance.data = data;
 
         } catch (error) {
+
             console.error(
                 "Download Manager Error:",
                 error
@@ -238,45 +244,34 @@ const DownloadManager = {
         }
     },
 
-
     // =========================================
     // Rendering
     // =========================================
 
     renderAll() {
+
         for (const instance of this.instances) {
             this.renderInstance(instance);
         }
     },
 
-
     renderInstance(instance) {
+
         const root = instance.root;
         const data = instance.data;
 
         if (!data) return;
 
-        if (data.error) {
+        if (data.error || data.versions.length === 0) {
             this.showError(root);
             return;
         }
 
         const latest = data.versions[0];
-
-        if (!latest) {
-            this.showError(root);
-            return;
-        }
-
         const gameName = this.getGameName(data);
 
         this.renderLatest(root, latest, gameName);
-
-        this.renderMainDownload(
-            root,
-            latest,
-            gameName
-        );
+        this.renderMainDownload(root, latest, gameName);
 
         this.renderHistory(
             root,
@@ -284,7 +279,6 @@ const DownloadManager = {
             gameName
         );
 
-        // Show areas only after successful rendering.
         const latestArea = root.querySelector(
             "[data-version-latest]"
         );
@@ -293,21 +287,16 @@ const DownloadManager = {
             "[data-version-main]"
         );
 
-        if (latestArea) {
-            latestArea.hidden = false;
-        }
-
-        if (mainArea) {
-            mainArea.hidden = false;
-        }
+        if (latestArea) latestArea.hidden = false;
+        if (mainArea) mainArea.hidden = false;
     },
-
 
     // =========================================
     // Latest Version
     // =========================================
 
     renderLatest(root, version, gameName) {
+
         const name = root.querySelector(
             "[data-version-latest-name]"
         );
@@ -335,19 +324,15 @@ const DownloadManager = {
                 this.formatDate(version.releaseDate);
         }
 
-        this.configureButton(
-            button,
-            label,
-            version
-        );
+        this.configureButton(button, label, version);
     },
-
 
     // =========================================
     // Main Download
     // =========================================
 
     renderMainDownload(root, version, gameName) {
+
         const name = root.querySelector(
             "[data-version-main-name]"
         );
@@ -365,61 +350,40 @@ const DownloadManager = {
                 `${gameName} ${version.version}`;
         }
 
-        this.configureButton(
-            button,
-            label,
-            version
-        );
+        this.configureButton(button, label, version);
     },
-
 
     // =========================================
     // Download Button
     // =========================================
 
     configureButton(button, label, version) {
+
         if (!button || !label) return;
 
         const status = this.getStatus(version);
-
-        const available =
-            this.isDownloadAvailable(version);
+        const available = this.isDownloadAvailable(version);
 
         button.disabled = !available;
         button.onclick = null;
 
-        if (status === "development") {
-            label.textContent =
-                this.getText("development");
-
-            return;
-        }
-
-        else if (status === "unavailable") {
-            label.textContent =
-                this.getText("unavailable");
-
-            return;
-        }
-
         label.textContent =
-            this.getText("released");
+            this.getText(status);
 
         if (available) {
+
             button.onclick = () => {
-                window.location.assign(
-                    version.downloadUrl
-                );
+                window.location.assign(version.downloadUrl);
             };
         }
     },
-
 
     // =========================================
     // Previous Versions
     // =========================================
 
     renderHistory(root, versions, gameName) {
+
         const container = root.querySelector(
             "[data-version-history]"
         );
@@ -432,53 +396,46 @@ const DownloadManager = {
 
         container.replaceChildren();
 
-        // First entry is always the latest version.
-        // Previous versions must have been released.
+        // First entry is the latest version.
+        // Only released versions appear in history.
+
         const previousVersions = versions
             .slice(1)
-            .filter(
-                version => version.released === true
-            );
+            .filter(version => version.released === true);
 
         if (empty) {
-            empty.hidden =
-                previousVersions.length > 0;
+            empty.hidden = previousVersions.length > 0;
+            empty.textContent = this.getText("noVersions");
         }
 
         for (const version of previousVersions) {
+
             container.appendChild(
-                this.createVersionCard(
-                    version,
-                    gameName
-                )
+                this.createVersionCard(version, gameName)
             );
         }
     },
-
 
     // =========================================
     // Version Card
     // =========================================
 
     createVersionCard(version, gameName) {
+
         const card = document.createElement("div");
         card.className = "project-card";
 
         const title = document.createElement("h3");
-
         title.textContent =
             `${gameName} ${version.version}`;
 
         const date = document.createElement("p");
-
         date.textContent =
             `${this.getText("releaseDate")}: ` +
             this.formatDate(version.releaseDate);
 
         const notesTitle = document.createElement("h4");
-
-        notesTitle.textContent =
-            this.getText("notes");
+        notesTitle.textContent = this.getText("notes");
 
         const notes = document.createElement("ul");
 
@@ -490,9 +447,10 @@ const DownloadManager = {
             [];
 
         if (Array.isArray(selectedNotes)) {
-            for (const note of selectedNotes) {
-                const item = document.createElement("li");
 
+            for (const note of selectedNotes) {
+
+                const item = document.createElement("li");
                 item.textContent = String(note);
 
                 notes.appendChild(item);
@@ -500,19 +458,13 @@ const DownloadManager = {
         }
 
         const button = document.createElement("button");
-
         button.className = "download-button";
         button.type = "button";
 
         const label = document.createElement("span");
-
         button.appendChild(label);
 
-        this.configureButton(
-            button,
-            label,
-            version
-        );
+        this.configureButton(button, label, version);
 
         card.append(
             title,
@@ -525,12 +477,12 @@ const DownloadManager = {
         return card;
     },
 
-
     // =========================================
     // Error Handling
     // =========================================
 
     showError(root) {
+
         const latestArea = root.querySelector(
             "[data-version-latest]"
         );
@@ -539,13 +491,8 @@ const DownloadManager = {
             "[data-version-main]"
         );
 
-        if (latestArea) {
-            latestArea.hidden = true;
-        }
-
-        if (mainArea) {
-            mainArea.hidden = true;
-        }
+        if (latestArea) latestArea.hidden = true;
+        if (mainArea) mainArea.hidden = true;
 
         const container = root.querySelector(
             "[data-version-history]"
@@ -560,15 +507,12 @@ const DownloadManager = {
         );
 
         if (empty) {
-            empty.textContent =
-                this.getText("loadError");
-
+            empty.textContent = this.getText("loadError");
             empty.hidden = false;
         }
     }
 
 };
-
 
 // =========================================
 // Start
