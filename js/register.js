@@ -19,6 +19,14 @@ const resultMessageElement =
     document.getElementById("register-result-message");
 const loginLinkElement =
     document.getElementById("register-login-link");
+const resendElement =
+    document.getElementById("register-resend");
+const resendEmailElement =
+    document.getElementById("register-resend-email");
+const resendButton =
+    document.getElementById("register-resend-button");
+const resendStatusElement =
+    document.getElementById("register-resend-status");
 
 const fields = {
     username: document.getElementById("register-username"),
@@ -35,11 +43,13 @@ let callbackInfo = null;
 let callbackError = null;
 let callbackAuthResolved = false;
 let authCheckTimer = null;
+let resending = false;
 let currentStatusKey = null;
 let currentErrorKey = null;
 let currentErrorField = null;
 let currentResultTitleKey = null;
 let currentResultMessageKey = null;
+let currentResendStatusKey = null;
 
 function getText(key) {
     if (
@@ -124,7 +134,8 @@ function setFormDisabled(isDisabled) {
 function showResult(
     titleKey,
     messageKey,
-    showLoginLink = false
+    showLoginLink = false,
+    showResend = false
 ) {
     currentResultTitleKey = titleKey;
     currentResultMessageKey = messageKey;
@@ -132,6 +143,7 @@ function showResult(
     resultTitleElement.textContent = getText(titleKey);
     resultMessageElement.textContent = getText(messageKey);
     loginLinkElement.hidden = !showLoginLink;
+    resendElement.hidden = !showResend;
     resultElement.hidden = false;
     resultElement.tabIndex = -1;
     resultElement.focus();
@@ -158,6 +170,11 @@ function updateDynamicTranslations() {
             getText(currentResultTitleKey);
         resultMessageElement.textContent =
             getText(currentResultMessageKey);
+    }
+
+    if (currentResendStatusKey) {
+        resendStatusElement.textContent =
+            getText(currentResendStatusKey);
     }
 }
 
@@ -239,15 +256,6 @@ function getAuthErrorKey(error) {
     }
 
     if (
-        code === "user_already_exists"
-        || code === "email_exists"
-        || message.includes("already registered")
-        || message.includes("email address has already")
-    ) {
-        return "register.errors.emailRegistered";
-    }
-
-    if (
         message.includes("rate limit")
         || message.includes("too many")
         || code === "over_email_send_rate_limit"
@@ -264,6 +272,58 @@ function getAuthErrorKey(error) {
     }
 
     return "register.errors.unexpected";
+}
+
+function isEmailDuplicateError(error) {
+    const message = String(error?.message ?? "").toLowerCase();
+    const code = String(error?.code ?? "").toLowerCase();
+
+    return (
+        code === "user_already_exists"
+        || code === "email_exists"
+        || message.includes("already registered")
+        || message.includes("email address has already")
+    );
+}
+
+function setResendEmail(email) {
+    resendEmailElement.value = email;
+}
+
+function setResendStatus(key) {
+    currentResendStatusKey = key;
+    resendStatusElement.textContent = getText(key);
+    resendStatusElement.hidden = false;
+}
+
+function clearResendStatus() {
+    currentResendStatusKey = null;
+    resendStatusElement.textContent = "";
+    resendStatusElement.hidden = true;
+}
+
+function showAmbiguousRegistration(email) {
+    clearPendingRegistration();
+    setResendEmail(email);
+    setFormDisabled(true);
+    showResult(
+        "register.ambiguousTitle",
+        "register.ambiguousMessage",
+        true,
+        true
+    );
+}
+
+function showPendingRegistration(email) {
+    setPendingRegistration();
+    setResendEmail(email);
+    setFormDisabled(true);
+    showResult(
+        "register.pendingTitle",
+        "register.pendingMessage",
+        true,
+        true
+    );
 }
 
 function getCallbackInfo() {
@@ -404,12 +464,7 @@ function handleAuthenticatedSession(session) {
         Boolean(session.user.email_confirmed_at);
 
     if (!emailConfirmed) {
-        setPendingRegistration();
-        setFormDisabled(true);
-        showResult(
-            "register.pendingTitle",
-            "register.pendingMessage"
-        );
+        showPendingRegistration(session.user.email ?? "");
         return;
     }
 
@@ -534,7 +589,9 @@ function restorePendingRegistration() {
         setFormDisabled(true);
         showResult(
             "register.pendingTitle",
-            "register.pendingMessage"
+            "register.pendingMessage",
+            true,
+            true
         );
     }
 }
@@ -555,35 +612,133 @@ async function handleSubmit(event) {
     setSubmitting(true);
 
     try {
-        const { error } = await supabase.auth.signUp({
-            email: values.email,
-            password: values.password,
-            options: {
-                data: {
-                    username: values.username
-                },
-                emailRedirectTo: EMAIL_REDIRECT_URL
-            }
-        });
+        const { data, error } =
+            await supabase.auth.signUp({
+                email: values.email,
+                password: values.password,
+                options: {
+                    data: {
+                        username: values.username
+                    },
+                    emailRedirectTo: EMAIL_REDIRECT_URL
+                }
+            });
 
         if (error) {
+            if (isEmailDuplicateError(error)) {
+                showAmbiguousRegistration(values.email);
+                setSubmitting(false);
+                return;
+            }
+
             showError(getAuthErrorKey(error));
             setSubmitting(false);
             return;
         }
 
         setSubmitting(false);
-        setPendingRegistration();
-        setFormDisabled(true);
-        showResult(
-            "register.pendingTitle",
-            "register.pendingMessage"
-        );
+
+        if (data?.session?.user) {
+            if (data.session.user.email_confirmed_at) {
+                registrationConfirmed = true;
+                clearPendingRegistration();
+                setConfirmedRegistration();
+                setFormDisabled(true);
+                showResult(
+                    "register.authSuccessTitle",
+                    "register.authSuccessMessage",
+                    true
+                );
+                return;
+            }
+
+            showPendingRegistration(values.email);
+            return;
+        }
+
+        showAmbiguousRegistration(values.email);
     } catch {
         showError("register.errors.network");
         setSubmitting(false);
     }
 }
+
+async function handleResend(event) {
+    event.preventDefault();
+
+    if (resending) {
+        return;
+    }
+
+    const email = resendEmailElement.value.trim();
+
+    if (
+        !email
+        || !resendEmailElement.validity.valid
+    ) {
+        setResendStatus(
+            "register.resendErrors.email"
+        );
+        resendEmailElement.focus();
+        return;
+    }
+
+    resending = true;
+    resendButton.disabled = true;
+    resendButton.setAttribute("aria-busy", "true");
+    resendEmailElement.disabled = true;
+    setResendStatus("register.resending");
+
+    try {
+        const { error } =
+            await supabase.auth.resend({
+                type: "signup",
+                email
+            });
+
+        if (error) {
+            const message =
+                String(error.message ?? "").toLowerCase();
+            const status = Number(error.status);
+
+            if (
+                message.includes("rate limit")
+                || message.includes("too many")
+                || status === 429
+            ) {
+                setResendStatus(
+                    "register.resendErrors.rateLimited"
+                );
+            } else if (
+                message.includes("network")
+                || message.includes("fetch")
+            ) {
+                setResendStatus(
+                    "register.resendErrors.network"
+                );
+            } else {
+                setResendStatus(
+                    "register.resendGeneric"
+                );
+            }
+        } else {
+            setResendStatus(
+                "register.resendGeneric"
+            );
+        }
+    } catch {
+        setResendStatus(
+            "register.resendErrors.network"
+        );
+    } finally {
+        resending = false;
+        resendButton.disabled = false;
+        resendButton.setAttribute("aria-busy", "false");
+        resendEmailElement.disabled = false;
+    }
+}
+
+resendButton.addEventListener("click", handleResend);
 
 function initializeAuthCallback() {
     callbackInfo = getCallbackInfo();

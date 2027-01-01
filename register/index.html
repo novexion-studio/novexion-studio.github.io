@@ -163,6 +163,40 @@
                         hidden>
                         ログイン
                     </a>
+
+                    <div class="register-resend"
+                        id="register-resend" hidden>
+
+                        <label for="register-resend-email"
+                            data-i18n="register.resendEmailLabel">
+                            再送するメールアドレス
+                        </label>
+
+                        <input
+                            id="register-resend-email"
+                            type="email"
+                            autocomplete="email"
+                            aria-describedby="register-resend-status"
+                        >
+
+                        <button
+                            class="register-resend-button"
+                            id="register-resend-button"
+                            type="button"
+                            aria-busy="false">
+                            <span data-i18n="register.resend">
+                                確認メールを再送
+                            </span>
+                        </button>
+
+                        <p
+                            class="form-status"
+                            id="register-resend-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
+                        </p>
+                    </div>
                 </div>
 
             </div>
