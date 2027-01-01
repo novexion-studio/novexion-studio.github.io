@@ -7,7 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d18">
 
-    <meta name="description" content="Download AITAG - An AI-powered 3D tag game developed by NOVEXION.">
+    <meta name="description"
+        content="Download AITAG - An AI-powered 3D tag game developed by NOVEXION.">
 
     <title>Download AITAG | NOVEXION</title>
 
@@ -19,13 +20,14 @@
     <!-- Common Header -->
     <div id="site-header"></div>
 
-    <main>
+    <main data-version-source="/data/games/aitag/versions.json">
 
         <!-- Hero -->
         <section class="hero">
             <div class="hero-content">
 
-                <div class="hero-eyebrow" data-i18n="aitag.download.eyebrow">
+                <div class="hero-eyebrow"
+                    data-i18n="aitag.download.eyebrow">
                     NOVEXION GAME PROJECT 002
                 </div>
 
@@ -33,17 +35,19 @@
                     AITAGをダウンロード
                 </h1>
 
-                <p class="hero-description" data-i18n="aitag.download.hero">
+                <p class="hero-description"
+                    data-i18n="aitag.download.hero">
                     AITAGをダウンロードしてプレイしよう。
                 </p>
 
             </div>
         </section>
 
-        <!-- Download Information -->
+        <!-- Latest Version -->
         <section class="about">
 
-            <h2 class="section-title" data-i18n="aitag.download.versionTitle">
+            <h2 class="section-title"
+                data-i18n="aitag.download.versionTitle">
                 最新バージョン
             </h2>
 
@@ -53,18 +57,24 @@
 
             <div class="project-card">
 
-                <h3 data-i18n="aitag.download.version">
-                    AITAG 1.0.0
+                <h3 data-version-latest-name>
+                    AITAG
                 </h3>
 
-                <span data-i18n="aitag.download.releaseDate">
+                <p data-version-latest-date>
                     リリース日: 未定
-                </span>
+                </p>
 
-                <button class="download-button" disabled>
-                    <span data-i18n="aitag.download.unavailable">
+                <button
+                    class="download-button"
+                    type="button"
+                    data-version-latest-button
+                    disabled>
+
+                    <span data-version-latest-label>
                         現在ダウンロードできません
                     </span>
+
                 </button>
 
             </div>
@@ -74,11 +84,13 @@
         <!-- System Requirements -->
         <section class="projects">
 
-            <h2 class="section-title" data-i18n="aitag.download.requirementsTitle">
+            <h2 class="section-title"
+                data-i18n="aitag.download.requirementsTitle">
                 動作環境
             </h2>
 
-            <div class="section-sub" data-i18n="aitag.download.requirementsSubtitle">
+            <div class="section-sub"
+                data-i18n="aitag.download.requirementsSubtitle">
                 必要なシステム環境
             </div>
 
@@ -110,41 +122,55 @@
         <!-- Download -->
         <section class="contact">
 
-            <h2 class="section-title" data-i18n="aitag.download.getTitle">
+            <h2 class="section-title"
+                data-i18n="aitag.download.getTitle">
                 ダウンロード
             </h2>
 
-            <div class="section-sub" data-i18n="aitag.download.getSubtitle">
+            <div class="section-sub"
+                data-i18n="aitag.download.getSubtitle">
                 AITAGを始めよう
             </div>
 
-            <p data-i18n="aitag.download.version">
-                AITAG 1.0.0
+            <p data-version-main-name>
+                AITAG
             </p>
 
-            <button class="download-button" disabled>
-                <span data-i18n="aitag.download.unavailable">
+            <button
+                class="download-button"
+                type="button"
+                data-version-main-button
+                disabled>
+
+                <span data-version-main-label>
                     現在ダウンロードできません
                 </span>
+
             </button>
 
         </section>
 
+        <!-- Previous Versions -->
         <section class="old versions">
-            
-            <h2 class="section-title" data-i18n="aitag.download.oldVersionsTitle">
+
+            <h2 class="section-title"
+                data-i18n="aitag.download.oldVersionsTitle">
                 過去のバージョン
             </h2>
 
-            <div class="section-sub" data-i18n="aitag.download.oldVersionsSubtitle">
+            <div class="section-sub"
+                data-i18n="aitag.download.oldVersionsSubtitle">
                 以前のリリース
             </div>
 
-            <p data-i18n="aitag.download.oldVersionsDescription">
+            <div data-version-history></div>
+
+            <p data-version-empty hidden
+                data-i18n="aitag.download.oldVersionsDescription">
                 過去のバージョンは現在利用できません。
             </p>
+
         </section>
-            
 
     </main>
 
@@ -154,7 +180,7 @@
     <!-- JavaScript -->
     <script src="/js/components.js"></script>
     <script src="/js/language.js"></script>
+    <script src="/js/download-manager.js"></script>
 
 </body>
-
 </html>

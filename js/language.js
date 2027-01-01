@@ -1,7 +1,7 @@
 
 /**
  * NOVEXION - Language Manager
- * Version: 2.0
+ * Version: 2.1
  *
  * Supports Japanese and English.
  * Saves language preference in localStorage.
@@ -118,6 +118,15 @@ const LanguageManager = {
 
         this.applyTranslations();
         this.updateButton();
+
+        // Notify other scripts that language has changed
+        document.dispatchEvent(
+            new CustomEvent("languageChanged", {
+                detail: {
+                    language: this.currentLanguage
+                }
+            })
+        );
 
     },
 

@@ -1,14 +1,24 @@
 
 {
+  "gameId": "aitag",
+  "gameName": {
+    "ja": "AITAG",
+    "en": "AITAG"
+  },
   "versions": [
     {
       "version": "1.0.0",
       "released": false,
       "available": false,
-      "releaseDate": "未定",
-      "notes": [
-        "現在開発中です。"
-      ],
+      "releaseDate": null,
+      "notes": {
+        "ja": [
+          "現在開発中です。"
+        ],
+        "en": [
+          "Currently in development."
+        ]
+      },
       "downloadUrl": ""
     }
   ]
