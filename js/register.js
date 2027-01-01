@@ -656,6 +656,11 @@ async function handleSubmit(event) {
             return;
         }
 
+        if (data?.user) {
+            showAmbiguousRegistration(values.email);
+            return;
+        }
+
         showAmbiguousRegistration(values.email);
     } catch {
         showError("register.errors.network");
@@ -693,7 +698,10 @@ async function handleResend(event) {
         const { error } =
             await supabase.auth.resend({
                 type: "signup",
-                email
+                email,
+                options: {
+                    emailRedirectTo: EMAIL_REDIRECT_URL
+                }
             });
 
         if (error) {
