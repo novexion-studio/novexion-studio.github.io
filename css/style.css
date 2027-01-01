@@ -283,6 +283,10 @@ section {
     color: var(--text-sub);
 }
 
+.policy-content {
+    white-space: pre-wrap;
+}
+
 
 /* =========================================
    08. Projects
