@@ -106,7 +106,11 @@ function hideAuthControls() {
     closeProfileMenu();
 }
 
-function showLoggedOut() {
+function showLoggedOut(clearRegistrationFlags = true) {
+    if (clearRegistrationFlags) {
+        clearRegistrationStateFlags();
+    }
+
     activeUserId = null;
     profileInitial.textContent = "";
     hideAuthControls();
@@ -192,13 +196,13 @@ async function checkInitialSession() {
             await supabase.auth.getSession();
 
         if (error) {
-            showLoggedOut();
+            showLoggedOut(false);
             return;
         }
 
         await handleSession(data?.session);
     } catch {
-        showLoggedOut();
+        showLoggedOut(false);
     }
 }
 
