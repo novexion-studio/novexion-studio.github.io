@@ -105,7 +105,7 @@ const DownloadManager = {
             return "development";
         }
 
-        if (version.available !== true) {
+        else if (version.available !== true) {
             return "unavailable";
         }
 
